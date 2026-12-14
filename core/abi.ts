@@ -1,0 +1,97 @@
+/* Human-readable ABIs (ethers v6) for the Arbihood contracts and the reads around them. */
+
+export const ENGINE_ABI = [
+  'function MAX_FEE_BPS() view returns (uint16)',
+  'function MAX_HOPS() view returns (uint8)',
+  'function STOCK_CODEHASH() view returns (bytes32)',
+  'function factory() view returns (address)',
+  'function usdg() view returns (address)',
+  'function weth() view returns (address)',
+  'function owner() view returns (address)',
+  'function pendingOwner() view returns (address)',
+  'function treasury() view returns (address)',
+  'function feeBps() view returns (uint16)',
+  'function paused() view returns (bool)',
+  'function stockCode(bytes32) view returns (bool)',
+  'function arb(address[] pools, address start, uint256 amountIn, uint256 minProfit, address to, uint256 deadline) returns (uint256 profit, uint256 fee)',
+  'function quote(address[] pools, address start, uint256 amountIn) returns (uint256 amountInUsed, uint256 amountOut)',
+  'function quoteMany(address[][] routes, address[] starts, uint256[] amounts) returns (uint256[] amountInUsed, uint256[] amountOut, bool[] ok)',
+  'function path(address[] pools, address start) view returns (address[] tokens)',
+  'function setFee(uint16 newFeeBps)',
+  'function setPaused(bool isPaused)',
+  'function setTreasury(address newTreasury)',
+  'function setStockCode(bytes32 codehash, bool allowed)',
+  'function rescue(address token, address to, uint256 amount)',
+  'function transferOwnership(address newOwner)',
+  'function acceptOwnership()',
+  'event Arb(address indexed caller, address indexed to, address indexed start, address[] pools, uint256 amountIn, uint256 amountOut, uint256 profit, uint256 fee)',
+  'event FeeSet(uint16 feeBps)',
+  'event PausedSet(bool paused)',
+  'error AmountTooLarge()',
+  'error BadCodeHash()',
+  'error BadDeltas()',
+  'error BadRecipient()',
+  'error BadStart()',
+  'error Expired()',
+  'error FeeTooHigh()',
+  'error IsPaused()',
+  'error LengthMismatch()',
+  'error MinProfit(uint256 received, uint256 minProfit)',
+  'error NoCallback()',
+  'error NotCanonical()',
+  'error NotCyclic()',
+  'error NotOnPath()',
+  'error NotOwner()',
+  'error NotPendingOwner()',
+  'error NotQuoted()',
+  'error PartialFill()',
+  'error Quoted(uint256 amountInUsed, uint256 amountOut)',
+  'error Reentrancy()',
+  'error RenounceDisabled()',
+  'error RepeatedPool()',
+  'error RouteLength()',
+  'error TokenNotAllowed()',
+  'error TransferFailed(address token)',
+  'error UnexpectedCallback()',
+  'error Unprofitable(uint256 amountInUsed, uint256 amountOut)',
+  'error ZeroAddress()',
+  'error ZeroAmount()',
+] as const;
+
+export const RUNNER_ABI = [
+  'function engine() view returns (address)',
+  'function runFirstProfitable(address[][] routes, address[] starts, uint256[] amounts, uint256[] minProfits, address to, uint256 deadline, uint256 gasPerCandidate) returns (uint256 index, uint256 profit, uint256 fee)',
+  'event Ran(address indexed caller, address indexed to, uint256 index, uint256 profit, uint256 fee)',
+  'error NoneProfitable(uint256 tried, uint256 outOfGas)',
+  'error NotEnoughGas(uint256 tried)',
+  'error BadCandidates()',
+  'error LengthMismatch()',
+] as const;
+
+export const DESK_ABI = [
+  'function engine() view returns (address)',
+  'function owner() view returns (address)',
+  'function bountyBps() view returns (uint16)',
+  'function keeper(address) view returns (bool)',
+  'function credit(address token, address account) view returns (uint256)',
+  'function run(address[] pools, address start, uint256 amountIn, uint256 minProfit, uint256 deadline) returns (uint256 profit, uint256 fee, uint256 bounty)',
+  'function claim(address token) returns (uint256 amount)',
+  'function setKeeper(address account, bool allowed)',
+  'function setBounty(uint16 newBountyBps)',
+  'event Booked(address indexed keeper, address indexed token, uint256 received, uint256 bounty, uint256 ownerShare)',
+  'event Claimed(address indexed account, address indexed token, uint256 amount)',
+] as const;
+
+export const LENS_ABI = [
+  'function readPools(address[] pools) view returns (tuple(bool ok, uint160 sqrtPriceX96, int24 tick, uint128 liquidity, address token0, address token1, uint256 balance0, uint256 balance1)[] states)',
+  'function twaps(address[] pools, uint32 secondsAgo) view returns (int24[] ticks, uint32[] windows, bool[] ok)',
+] as const;
+
+export const FACTORY_ABI = ['function getPool(address tokenA, address tokenB, uint24 fee) view returns (address pool)'] as const;
+
+export const ERC20_ABI = [
+  'function name() view returns (string)',
+  'function symbol() view returns (string)',
+  'function decimals() view returns (uint8)',
+  'function balanceOf(address) view returns (uint256)',
+] as const;
